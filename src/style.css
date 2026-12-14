@@ -44,3 +44,9 @@ a.d-big{display:block}
 .b-body{display:flex;flex-direction:column;gap:24px}
 .b-body p{margin:0;font-size:18px;line-height:1.6;max-width:680px;text-wrap:pretty}
 .b-body a{color:#1424D6}
+
+/* Works — lista utworów: miniatury bez granatowego filtra, rozmycia i glitchu.
+   Efekty zostają na banerze na stronie pojedynczego utworu. Po najechaniu miniatura nadal się rozmywa. */
+.a-tile .d-tint,.a-tile .a-score>div[aria-hidden="true"]{display:none}
+.a-tile .d-img{filter:none}
+.a-tile:hover .a-gfx{filter:blur(5px)}
