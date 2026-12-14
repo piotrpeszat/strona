@@ -86,7 +86,9 @@ for (const m of css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) {
 
 // 404.html: adresy muszą zaczynać się od BASE_PATH/
 const nf = fs.readFileSync(path.join(DIST, '404.html'), 'utf8');
-const base = (process.env.BASE_PATH || '').replace(/\/+$/, '') + '/';
+// adres bazowy odczytany z samej strony 404 (link do style.css), więc kontrola nie zależy od zmiennych środowiska
+const cssHref = (/<link rel="stylesheet" href="([^"]*?)style\.css/.exec(nf) || [])[1];
+const base = cssHref && cssHref.startsWith('/') ? cssHref : (process.env.BASE_PATH || '').replace(/\/+$/, '') + '/';
 for (const m of nf.matchAll(/(?:href|src)="([^"]+)"/g)) {
   const u = m[1];
   if (/^(https?:|mailto:|tel:|#)/.test(u)) continue;
