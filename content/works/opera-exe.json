@@ -1,0 +1,17 @@
+{
+  "title": "Opera.EXE",
+  "year": "2025",
+  "date": "2025-12-28",
+  "duration": "56′53″",
+  "instrumentation": "2-ch audio playback",
+  "subtitle": "",
+  "cover": "/images/works/opera-exe.jpg",
+  "description": "<p>Opera.EXE is a modern reinterpretation of great operatic arias. The music, originally commissioned by the Krakow Dance Theatre (performance choreographed by Eryk Makohon) and recorded with Anna Zawisza, has gained autonomy and functions in a concert form – a performance for soprano and live-electronics. Selected arias by Strauss, Cherubini, and Puccini are given a new perspective. The soloist's voice presents a full spectrum of emotions and sounds, using modern compositional tools and real-time sound processing. The orchestral material is fully replaced by electronics, from ambient, dreamlike structures to brutal noise and dubstep references. Opera.EXE is an attempt to find a contemporary form of communication for operatic classics.</p>",
+  "links": [
+    {
+      "label": "Recording",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

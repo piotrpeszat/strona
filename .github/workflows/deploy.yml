@@ -1,0 +1,77 @@
+# Buduje i publikuje stronę na GitHub Pages po każdej zmianie w gałęzi main (także zapisanej w Pages CMS).
+# Jeśli treść ma błędy, krok „Sprawdzenie treści” zatrzymuje workflow — opublikowana strona zostaje bez zmian.
+#
+# Akcje są przypięte do konkretnych commitów (SHA), żeby zmiana w cudzym repozytorium nie mogła
+# niepostrzeżenie zmienić tego, co uruchamia się przy publikacji. Komentarz obok SHA podaje wersję.
+name: Publikacja strony
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Ustawienia GitHub Pages (adres bazowy)
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Instalacja zależności (dokładnie wg package-lock.json)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Sprawdzenie treści
+        run: npm run validate
+
+      - name: Testy bezpieczeństwa (sanitizacja, adresy)
+        run: npm test
+
+      - name: Budowanie strony
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Kontrola wygenerowanych plików (linki, obrazy, skrypty)
+        run: npm run check
+
+      - name: Przekazanie strony do publikacji
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publikacja na GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

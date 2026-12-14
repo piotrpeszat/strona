@@ -1,0 +1,21 @@
+{
+  "title": "The Message",
+  "year": "2017",
+  "date": "2017-12-13",
+  "duration": "09′50″",
+  "instrumentation": "two pianos, 2-ch audio playback and 2-ch video",
+  "subtitle": "",
+  "cover": "/images/works/the-message.jpg",
+  "description": "",
+  "links": [
+    {
+      "label": "Recording",
+      "url": ""
+    },
+    {
+      "label": "Score",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

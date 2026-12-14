@@ -1,0 +1,30 @@
+{
+  "name": "Piotr Peszat",
+  "tagline": "composer & sound artist",
+  "description": "Piotr Peszat — composer and sound artist based in Cracow, Poland. Instrumental, electronic and audiovisual works.",
+  "domain": "piotrpeszat.com",
+  "email": "piotrpeszat@gmail.com",
+  "phone": "",
+  "location": "Based in Cracow, Poland",
+  "portrait": "/images/portrait.jpg",
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/ppeszat"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/piotr.peszat"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/user/ArtystaMusyk"
+    },
+    {
+      "label": "SoundCloud",
+      "url": "https://soundcloud.com/piotr-peszat"
+    }
+  ],
+  "home_latest_count": 8,
+  "thumb_glitch": false
+}

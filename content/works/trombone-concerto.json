@@ -1,0 +1,21 @@
+{
+  "title": "Trombone Concerto",
+  "year": "2020",
+  "date": "2020-12-31",
+  "duration": "25′10″",
+  "instrumentation": "trombone solo & chamber orchestra [flute, oboe, bass clarinet, bassoon, horn in F, trumpet in Bb, piano, harp, 2x percussion, 2x violin, 2x viola, 2x cello, double bass] / 4-ch audio playback / live-electronics / live-video",
+  "subtitle": "",
+  "cover": "/images/works/trombone-concerto.jpg",
+  "description": "<p>[with video created by Grzegorz Mart]</p>",
+  "links": [
+    {
+      "label": "Recording",
+      "url": ""
+    },
+    {
+      "label": "Score",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

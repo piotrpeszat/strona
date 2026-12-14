@@ -1,0 +1,17 @@
+{
+  "title": "WIBRAAP",
+  "year": "2021",
+  "date": "2021-12-13",
+  "duration": "",
+  "instrumentation": "",
+  "subtitle": "electronics device and application translating sounds into vibrations",
+  "cover": "/images/works/wibraap.jpg",
+  "description": "",
+  "links": [
+    {
+      "label": "Documentation [in Polish]",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

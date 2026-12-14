@@ -1,0 +1,21 @@
+{
+  "title": "Szekspirie",
+  "year": "2023",
+  "date": "2023-12-31",
+  "duration": "46′34″",
+  "instrumentation": "2-ch audio playback",
+  "subtitle": "Music for dance theatre performance",
+  "cover": "/images/works/szekspirie.jpg",
+  "description": "<p>[in collaboration with Krakowski Teatr Tańca]</p><p>Choreography: Eryk Makohon</p>",
+  "links": [
+    {
+      "label": "SoundCloud Playlist",
+      "url": ""
+    },
+    {
+      "label": "Project Info",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

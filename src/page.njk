@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ site.description }}">
+{% if ogImage %}<meta property="og:image" content="{{ ogImage }}">
+{% endif %}{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}style.css?v={{ buildId }}">
+</head>
+<body>
+<div style="position: relative; display: flex; flex-direction: column; background-color: #FFFFFF; color: #000000; font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; min-height: 100vh">
+
+<header class="d-head" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding: 22px 64px 18px 24px; border-bottom: 1px solid #000000">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px">
+<a class="a-home" href="{{ root }}" style="font-size: 40px">{{ site.name }}</a>
+<span style="font-size: 18px">{{ site.tagline }}</span>
+</div>
+{% if notHome %}
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 28px">
+{% for n in nav %}
+<a class="d-nav" href="{{n.href}}" style="color: {{n.act}}"><span style="font-size: 11px; font-weight: 400; margin-right: 6px">{{n.no}}</span>{{n.label}}</a>
+{% endfor %}
+</nav>
+{% endif %}
+<span aria-hidden="true" style="position: absolute; top: 34px; right: 24px; width: 18px; height: 18px; border-radius: 50%; background: #1424D6"></span>
+</header>
+{% if isHome %}
+<section class="d-hero" style="flex: 1 1 auto; min-height: 600px; display: grid; grid-template-columns: auto minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 0 48px; padding: 28px 24px 24px 12px; box-sizing: border-box">
+<div aria-hidden="true" class="d-names" style="display: flex; align-items: flex-end; gap: 0; overflow: hidden">
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5vh; line-height: 0.78; font-weight: 900; letter-spacing: -0.01em; color: #000000">PESZAT</span>
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5vh; line-height: 0.78; font-weight: 900; letter-spacing: -0.01em; color: rgba(0,0,0,.08)">PIOTR</span>
+</div>
+<div class="d-c2" style="display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0">
+<div class="d-photo" style="position: relative; align-self: flex-start; max-width: 100%">
+<img src="{{ site.portrait.src }}"{% if site.portrait.srcset %} srcset="{{ site.portrait.srcset }}" sizes="(max-width: 760px) 100vw, 430px"{% endif %} alt="{{ site.name }}" class="d-pimg" fetchpriority="high" decoding="async" style="display: block; height: 62vh; max-height: 640px; max-width: 100%; aspect-ratio: 2 / 3; object-fit: cover">
+{% if homeGlitch %}
+<div aria-hidden="true" class="d-px" style="position: absolute; right: -80px; bottom: -40px; width: 236px; height: 264px; pointer-events: none">
+<span style="position: absolute; left: 140px; top: 56px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 28px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 140px; top: 0px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 28px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 28px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 224px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 28px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 168px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 84px; top: 0px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 168px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 112px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 84px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 224px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 84px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 140px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 196px; top: 140px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 84px; top: 56px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 112px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 140px; top: 196px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 28px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 56px; top: 140px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 196px; top: 168px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 224px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 140px; top: 140px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 196px; top: 28px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 196px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 112px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 168px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 196px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 56px; top: 28px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 0px; top: 84px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 56px; top: 84px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 196px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 56px; top: 196px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 56px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 168px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 84px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 56px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 84px; top: 84px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 196px; top: 56px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 112px; top: 0px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 224px; width: 28px; height: 28px; background: #1424D6"></span>
+<span style="position: absolute; left: 140px; top: 56px; width: 20px; height: 20px; background: #1424D6"></span>
+<span style="position: absolute; left: 196px; top: 224px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 168px; top: 168px; width: 40px; height: 40px; background: #1424D6"></span>
+<span style="position: absolute; left: 28px; top: 196px; width: 40px; height: 40px; background: #1424D6"></span>
+</div>
+{% endif %}
+</div>
+<div class="d-soc" style="display: flex; flex-direction: column; gap: 2px">
+{% for so in site.socials %}<a class="a-st" href="{{ so.url }}" target="_blank" rel="noopener noreferrer" style="color: #000000">{{ so.label }}</a>
+{% endfor %}</div>
+</div>
+<div class="d-c3" style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0">
+<nav class="d-bign" aria-label="Sections" style="display: flex; flex-direction: column; align-items: flex-start">
+{% for n in nav %}
+<a class="d-big" href="{{n.href}}"><span style="font-size: 22px; font-weight: 700; color: #1424D6; margin-right: 18px; vertical-align: 1.1em">{{n.no}}</span>{{n.label}}</a>
+{% endfor %}
+</nav>
+<div class="d-list" style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 18px; line-height: 1.35; max-width: 560px">
+{% for r in idx %}
+<a class="d-idx" href="{{r.href}}"><span style="font-weight: 700; flex: 0 0 auto">{{r.n}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.t}}</span><span style="flex: 0 0 auto; margin-left: auto; padding-left: 12px">[{{r.y}}]</span></a>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+
+{% if notHome %}
+<div class="d-wrap" style="display: flex; align-items: flex-start; flex: 1 1 auto">
+<aside aria-hidden="true" class="d-aside" style="position: sticky; top: 0; flex: 0 0 auto; height: 720px; padding: 24px 8px 24px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: {{secSize}}px; line-height: 0.78; font-weight: 900; letter-spacing: -0.01em; color: #000000; white-space: nowrap">{{secWord}}</span>
+<div style="position: relative; width: 130px; height: 150px"><span style="position: absolute; left: 54px; top: 126px; width: 24px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 18px; top: 126px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 54px; top: 72px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 72px; top: 0px; width: 24px; height: 24px; background: #1424D6"></span><span style="position: absolute; left: 90px; top: 36px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 0px; top: 0px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 72px; top: 0px; width: 24px; height: 16px; background: #1424D6"></span><span style="position: absolute; left: 54px; top: 54px; width: 12px; height: 16px; background: #1424D6"></span><span style="position: absolute; left: 54px; top: 0px; width: 12px; height: 24px; background: #1424D6"></span><span style="position: absolute; left: 90px; top: 72px; width: 24px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 90px; top: 72px; width: 16px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 72px; top: 72px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 72px; top: 18px; width: 24px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 108px; top: 72px; width: 24px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 0px; top: 0px; width: 12px; height: 12px; background: #1424D6"></span><span style="position: absolute; left: 0px; top: 126px; width: 24px; height: 24px; background: #1424D6"></span><span style="position: absolute; left: 54px; top: 18px; width: 12px; height: 16px; background: #1424D6"></span><span style="position: absolute; left: 36px; top: 18px; width: 16px; height: 16px; background: #1424D6"></span></div>
+</aside>
+<div style="flex: 1 1 0; min-width: 0">
+<div class="d-mtitle" aria-hidden="true">{{secWord}}</div>
+{% if isWorks %}
+<section class="d-sec-works" style="padding: 32px 32px 24px 24px">
+<div class="a-wg" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 44px 24px">
+{% for w in works %}
+<a class="a-tile" href="{{w.href}}" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #000000">
+<div class="a-score" style="position: relative; height: 180px; background-color: #FFFFFF; border: 1px solid #000000; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgba(0,0,0,.14) 29px, rgba(0,0,0,.14) 30px)">
+{% if w.hasImg %}
+<img class="a-gfx d-img" src="{{w.img.src}}"{% if w.img.srcset %} srcset="{{ w.img.srcset }}" sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 25vw"{% endif %} alt="" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" class="d-tint" style="position: absolute; inset: 0; background: #1424D6; mix-blend-mode: color; opacity: 0.4; pointer-events: none"></span>
+{% endif %}
+{% if thumbGlitch %}
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+{% for q in w.px %}
+<span style="position: absolute; left: {{q.l}}%; top: {{q.t}}%; width: {{q.s}}px; height: {{q.s}}px; background: #1424D6"></span>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if w.noImg %}
+<div class="a-gfx" style="position: absolute; top: 36px; bottom: 24px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: stretch">
+{% for b in w.bars %}
+<div style="width: 3px; display: flex; flex-direction: column"><div style="flex: {{b.a}}"></div><div style="flex: {{b.h}}; background: {{b.c}}"></div><div style="flex: {{b.z}}"></div></div>
+{% endfor %}
+</div>
+{% endif %}
+<span style="position: absolute; top: 8px; left: 8px; padding: 3px 6px; background: #FFFFFF; font-size: 11px; font-weight: 700; color: #1424D6">{{w.num}}</span>
+<span style="position: absolute; top: 8px; right: 8px; padding: 3px 6px; background: #FFFFFF; font-size: 11px; font-weight: 700">{{w.dur}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h3 class="a-title" style="margin: 0; font-size: 20px; line-height: 1.15; font-weight: 900; letter-spacing: -0.01em">{{w.title}}</h3>
+<span style="font-size: 12px; color: #000000">{{w.year}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #000000">{{w.inst}}</p>
+</div>
+</a>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if isWork %}
+<section style="display: flex; flex-direction: column; gap: 24px; padding: 24px 0">
+<div class="g8 d-wnav">
+<div class="pn" style="grid-column: 1 / 2; padding: 0 18px"><a class="a-back" href="{{ root }}works/">← All works</a></div>
+<div class="pn" style="grid-column: 4 / 6; padding: 0 18px; display: flex; justify-content: flex-end; gap: 24px">
+<a class="a-back" href="{{cur.prevHref}}">← Previous</a>
+<a class="a-back" href="{{cur.nextHref}}">Next →</a>
+</div>
+</div>
+<div class="pn" style="margin: 0 18px; position: relative; aspect-ratio: 21 / 8; background-color: #FFFFFF; border: 1px solid #000000; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 39px, rgba(0,0,0,.14) 39px, rgba(0,0,0,.14) 40px)">
+{% if cur.hasImg %}
+<img class="d-img" src="{{cur.img.src}}"{% if cur.img.srcset %} srcset="{{ cur.img.srcset }}" sizes="100vw"{% endif %} alt="" fetchpriority="high" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" class="d-tint" style="position: absolute; inset: 0; background: #1424D6; mix-blend-mode: color; opacity: 0.4; pointer-events: none"></span>
+{% endif %}
+{% if thumbGlitch %}
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+{% for q in cur.px %}
+<span style="position: absolute; left: {{q.l}}%; top: {{q.t}}%; width: {{q.s}}px; height: {{q.s}}px; background: #1424D6"></span>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if cur.noImg %}
+<div style="position: absolute; top: 48px; bottom: 36px; left: 32px; right: 32px; display: flex; justify-content: space-between; align-items: stretch">
+{% for b in cur.bars %}
+<div style="width: 4px; display: flex; flex-direction: column"><div style="flex: {{b.a}}"></div><div style="flex: {{b.h}}; background: {{b.c}}"></div><div style="flex: {{b.z}}"></div></div>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+<div class="g8" style="row-gap: 32px">
+<div class="pn" style="grid-column: 1 / 2; padding: 8px 18px 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; text-wrap: balance">{{cur.title}}</h2>
+{% if cur.hasSub %}
+<p style="margin: 0; font-size: 16px; line-height: 1.45; font-style: italic">{{cur.sub}}</p>
+{% endif %}
+<dl style="margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px 16px; border-top: 1px solid #000000; padding-top: 16px; font-size: 15px; line-height: 1.45">
+<dt style="font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; color: #1424D6">Duration</dt><dd style="margin: 0">{{cur.dur}}</dd>
+<dt style="font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; color: #1424D6">Year</dt><dd style="margin: 0">{{cur.year}}</dd>
+<dt style="font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; color: #1424D6">Media</dt><dd style="margin: 0">{{cur.inst}}</dd>
+</dl>
+{% if cur.hasLinks %}
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
+{% for k in cur.links %}
+<a class="a-lk" href="{{k.url}}" target="_blank" rel="noopener noreferrer">{{k.label}} ↗</a>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+<div class="pn" style="grid-column: 2 / 6; padding: 8px 18px 24px; display: flex; flex-direction: column; gap: 18px">
+<div class="w-desc">{{ cur.description | safe }}</div>
+</div>
+</div>
+</section>
+{% endif %}
+
+{% if isBio %}
+<section class="g8" style="padding: 24px 0; row-gap: 32px">
+<div class="pn" style="grid-column: 1 / 2; padding: 0 18px">
+{% if bio.portrait.src %}<img src="{{ bio.portrait.src }}"{% if bio.portrait.srcset %} srcset="{{ bio.portrait.srcset }}" sizes="(max-width: 760px) 100vw, 20vw"{% endif %} alt="{{ site.name }}" decoding="async" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover">{% endif %}
+{% if bio.credit %}<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.3; text-align: right">{{ bio.credit }}</p>{% endif %}
+</div>
+<div class="pn" style="grid-column: 2 / 6; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 24px">
+{% if bio.lead %}<p style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 900; letter-spacing: -0.02em; text-wrap: pretty">{{ bio.lead }}</p>{% endif %}
+<div class="b-body">{{ bio.body | safe }}</div>
+{% if bio.downloads.length %}<div style="display: flex; flex-direction: column; max-width: 680px; margin-top: 12px">
+{% for d in bio.downloads %}<a class="a-dl" href="{{ d.href }}" {% if d.external %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %} style="display: flex; justify-content: space-between; padding: 14px 10px; border-top: 1px solid #000000;{% if loop.last %} border-bottom: 1px solid #000000;{% endif %} text-decoration: none; color: #000000; font-size: 16px"><span><b style="color: #1424D6; margin-right: 12px">[{{ d.no }}]</b>{{ d.label }}</span><span style="font-size: 12px; font-weight: 700; letter-spacing: .08em">{{ d.kind }} ↓</span></a>
+{% endfor %}</div>{% endif %}
+</div>
+</section>
+{% endif %}
+
+{% if isEvents %}
+<section style="display: flex; flex-direction: column; gap: 40px; padding: 24px 0">
+{% for g in years %}
+<div class="d-yr" style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 0 32px 0 24px">
+<div style="flex: 0 0 200px"><span style="font-size: 52px; line-height: 0.9; font-weight: 900; letter-spacing: -0.03em; color: #000000">({{g.year}})</span></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #000000">
+{% for e in g.events %}
+<div class="a-row" style="display: grid; grid-template-columns: 84px minmax(0, 2.2fr) minmax(0, 0.8fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.2)">
+<span style="font-size: 14px; line-height: 1.5; font-weight: 700">{{e.d}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; line-height: 1.45">{{e.pre}}<b style="font-weight: 900">{{e.t}}</b>{{e.post}}</span>
+</div>
+<span style="font-size: 14px; line-height: 1.45">{{e.place}}</span>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</section>
+{% endif %}
+
+{% if isContact %}
+<section class="g8" style="padding: 24px 0 48px; row-gap: 48px">
+<div class="pn" style="grid-column: 2 / 6; padding: 0 18px; display: flex; flex-direction: column; gap: 12px">
+<a class="a-mail" href="mailto:{{ site.email }}" style="font-size: 56px; line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap">{{ site.email }}</a>
+{% if site.phone %}<a class="a-st" href="tel:{{ site.phoneHref }}" style="font-size: 22px">{{ site.phone }}</a>{% endif %}
+{% if site.location %}<span style="font-size: 18px">{{ site.location }}</span>{% endif %}
+</div>
+<div class="pn" style="grid-column: 2 / 4; padding: 0 18px; display: flex; flex-direction: column">
+{% for so in site.socials %}<a class="a-dl" href="{{ so.url }}" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; padding: 16px 10px; border-top: 1px solid #000000;{% if loop.last %} border-bottom: 1px solid #000000;{% endif %} text-decoration: none; color: #000000; font-size: 20px; font-weight: 700"><span>{{ so.label }}</span><span>↗</span></a>
+{% endfor %}</div>
+</section>
+{% endif %}
+
+</div>
+</div>
+{% endif %}
+
+<footer class="g8" style="margin-top: auto; padding: 28px 0 24px; font-size: 18px; line-height: 1.4">
+<span style="padding-left: 18px">© {{ site.name }}</span>
+<span style="grid-column: 5 / 6; padding-left: 18px">{{ site.domain }}</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "Ubermensch",
+  "year": "2019",
+  "date": "2019-12-31",
+  "duration": "11′24″",
+  "instrumentation": "sampler (88-keys MIDI keyboard), electric guitar, 2-ch audio playback & live-video",
+  "subtitle": "",
+  "cover": "/images/works/ubermensch.jpg",
+  "description": "",
+  "links": [
+    {
+      "label": "Recording",
+      "url": ""
+    },
+    {
+      "label": "Score",
+      "url": ""
+    }
+  ],
+  "hidden": false
+}

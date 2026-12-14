@@ -1,0 +1,282 @@
+# Konfiguracja panelu edycji Pages CMS (https://app.pagescms.org)
+# Każda zapisana zmiana trafia do repozytorium i strona przebudowuje się sama w ok. 1–2 minuty.
+
+media:
+  - name: images
+    label: Obrazy
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
+  - name: files
+    label: Pliki do pobrania
+    input: public/files
+    output: /files
+    extensions: [pdf, zip, docx, doc, jpg, jpeg, png]
+    rename: safe
+    maxsize: 50MB
+
+content:
+  # ---------------------------------------------------------------- WORKS
+  - name: works
+    label: Works — utwory
+    type: collection
+    path: content/works
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [title, year, date, hidden]
+      primary: title
+      sort: [date, title, year]
+      search: [title, instrumentation, year]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Tytuł
+        type: string
+        required: true
+        options:
+          maxlength: 160
+      - name: year
+        label: Rok (tak jak ma się wyświetlać)
+        type: string
+        required: true
+        description: 'Np. 2027 albo „2016 [revised in 2020]”.'
+      - name: date
+        label: Data — ustala kolejność na liście
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: 'Utwór z najnowszą datą jest pierwszy (P.001) i trafia na listę na stronie głównej. Data nie jest pokazywana na stronie — może być przybliżona (np. data premiery).'
+      - name: duration
+        label: Czas trwania
+        type: string
+        description: "Np. 08'40'' — apostrofy zamienią się na znaki ′ ″."
+      - name: instrumentation
+        label: Obsada / media
+        type: text
+      - name: subtitle
+        label: Podtytuł, dedykacja lub zamówienie (opcjonalnie)
+        type: string
+      - name: cover
+        label: Okładka (miniatura i baner)
+        type: image
+        options:
+          media: images
+          path: public/images/works
+        description: 'Najlepiej poziome zdjęcie, min. 1200 px szerokości. Granatowy filtr nakłada się automatycznie.'
+      - name: description
+        label: Opis utworu
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: links
+        label: Linki (partytura, nagranie, wideo…)
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Nazwa przycisku
+            type: string
+            description: 'Np. Score, Video, Audio, Spotify.'
+          - name: url
+            label: Adres (link)
+            type: string
+            description: 'Pełny adres zaczynający się od https:// — link bez adresu nie jest pokazywany. Adresy typu javascript: lub data: zatrzymają publikację.'
+      - name: hidden
+        label: Ukryj ten utwór na stronie
+        type: boolean
+        default: false
+
+  # ---------------------------------------------------------------- EVENTS
+  - name: events
+    label: Events — kalendarz
+    type: collection
+    path: content/events
+    format: json
+    filename: '{year}.json'
+    view:
+      fields: [year]
+      primary: year
+      sort: [year]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: year
+        label: Rok
+        type: number
+        required: true
+        options:
+          min: 1990
+          max: 2100
+        description: 'Nowy rok (np. 2027) = nowy wpis w tej sekcji. Na stronie lata układają się automatycznie od najnowszego.'
+      - name: events
+        label: Wydarzenia
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} — {title}'
+        description: 'Kolejność w tym formularzu nie ma znaczenia: strona sama sortuje wydarzenia od najnowszego.'
+        fields:
+          - name: date
+            label: Data
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: date_end
+            label: Data końcowa (tylko dla kilkudniowych wydarzeń)
+            type: date
+            default: ''
+            options:
+              format: yyyy-MM-dd
+          - name: date_text
+            label: Własny opis daty (opcjonalnie)
+            type: string
+            description: 'Np. „Mar” gdy nie znasz dnia. Zastępuje automatyczny zapis daty.'
+          - name: before
+            label: Tekst przed tytułem (opcjonalnie)
+            type: string
+          - name: title
+            label: Tytuł utworu / wydarzenia (pogrubiony)
+            type: string
+            description: 'Zwykle wymagany. Kilka starszych wpisów ma tylko opis — tytuł można wtedy zostawić pusty.'
+            options:
+              maxlength: 200
+          - name: after
+            label: Opis po tytule
+            type: text
+            description: 'Np. „for piano and electronics, perf. …, Festival name”. Zacznij od spacji lub przecinka, jeśli ma przylegać do tytułu.'
+          - name: place
+            label: Miejsce
+            type: string
+            description: 'Np. Kraków / PL'
+
+  # ---------------------------------------------------------------- BIO
+  - name: bio
+    label: Bio — biogram i pliki
+    type: file
+    path: content/bio.json
+    format: json
+    fields:
+      - name: lead
+        label: Pierwszy akapit (duży, pogrubiony)
+        type: text
+      - name: body
+        label: Dalsza część biogramu
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: portrait
+        label: Zdjęcie
+        type: image
+        options:
+          media: images
+      - name: credit
+        label: Podpis pod zdjęciem
+        type: string
+      - name: downloads
+        label: Pliki do pobrania
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        description: 'Wgraj plik ALBO wklej link (np. do Google Drive / Dropbox). Pozycja bez pliku i bez linku nie jest pokazywana.'
+        fields:
+          - name: label
+            label: Nazwa (np. Bio_EN)
+            type: string
+            required: true
+          - name: file
+            label: Plik
+            type: file
+            options:
+              media: files
+          - name: url
+            label: …albo link zewnętrzny (https://…)
+            type: string
+          - name: type
+            label: Oznaczenie (np. PDF, ZIP)
+            type: string
+
+  # ---------------------------------------------------------------- CONTACT & SETTINGS
+  - name: site
+    label: Contact — kontakt i social media
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: email
+        label: E-mail
+        type: string
+        required: true
+      - name: phone
+        label: Telefon (opcjonalnie)
+        type: string
+      - name: location
+        label: Lokalizacja
+        type: string
+      - name: socials
+        label: Linki społecznościowe (strona główna i Contact)
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        description: 'Kolejność tutaj = kolejność na stronie. Możesz dodawać, usuwać i przeciągać pozycje.'
+        fields:
+          - name: label
+            label: Nazwa (np. Instagram)
+            type: string
+            required: true
+          - name: url
+            label: Adres
+            type: string
+            required: true
+      - name: portrait
+        label: Zdjęcie na stronie głównej
+        type: image
+        options:
+          media: images
+      - name: name
+        label: Imię i nazwisko (nagłówek)
+        type: string
+      - name: tagline
+        label: Podpis pod nazwiskiem
+        type: string
+      - name: description
+        label: Opis strony dla Google (1–2 zdania)
+        type: text
+      - name: domain
+        label: Domena (bez https://, np. piotrpeszat.com)
+        type: string
+      - name: home_latest_count
+        label: Ile najnowszych utworów pokazać na stronie głównej
+        type: number
+        default: 8
+        options:
+          min: 1
+          max: 30
+      - name: thumb_glitch
+        label: Pikselowy glitch na miniaturach w Works
+        type: boolean
+        default: false
+
+settings:
+  # zachowuje w plikach pola, których formularz nie opisuje (ochrona przed utratą danych)
+  content:
+    merge: true
+  # ukrywa edytor konfiguracji w panelu — formularzy nie da się przypadkiem zepsuć
+  config: false
