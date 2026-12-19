@@ -3,14 +3,18 @@
   "year": "2020",
   "date": "2020-12-16",
   "duration": "10′12″",
-  "instrumentation": "piano solo / live-electronics / 2-ch audio playback",
+  "instrumentation": "piano solo and 2-ch audio playback",
   "subtitle": "",
   "cover": "/images/works/st-christopher-s-day.jpg",
-  "description": "",
+  "description": "<p>[revised in 2024]</p>",
   "links": [
     {
       "label": "Score",
-      "url": ""
+      "url": "https://www.dropbox.com/scl/fi/z25lj3zpb1x9s8riiugyc/Peszat-StChristophersDay-2020-Full-Score.pdf?rlkey=lw9278h2ym9lh4asdfo1hfd66&st=lci3k8xy&dl=0"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/track/22TCgc96s4ju1IUJYlz7mV?si=eb15571b5f4a4e5f"
     }
   ],
   "hidden": false
