@@ -3,18 +3,22 @@
   "year": "2020",
   "date": "2020-12-19",
   "duration": "11′41″",
-  "instrumentation": "piano solo / live-electronics / 2-ch audio playback / live-video / lights",
+  "instrumentation": "piano solo & 2-ch audio playback",
   "subtitle": "",
   "cover": "/images/works/the-piano-was-a-pole.jpg",
-  "description": "",
+  "description": "<p>[revised in 2024]</p>",
   "links": [
     {
-      "label": "Recording",
-      "url": ""
+      "label": "YouTube",
+      "url": "https://youtu.be/lNvkdqeRVXA?si=38Nhlox2xflLJxcj"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/track/7pAvLjArHTPrcEKWSW0NE2?si=7967b78f09f04d86"
     },
     {
       "label": "Score",
-      "url": ""
+      "url": "https://www.dropbox.com/scl/fi/oj7dqv0qc5l1py9rmh3ye/Peszat-ThePianoWasAPole-2020-Full-Score.pdf?rlkey=s3zp3t62w3r84q6lhiudnih5b&st=fx5405yt&dl=0"
     }
   ],
   "hidden": false
