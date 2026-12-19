@@ -3,14 +3,18 @@
   "year": "2020",
   "date": "2020-12-07",
   "duration": "12′40″",
-  "instrumentation": "violin solo / live-electronics / 4-ch audio playback / front video projection",
+  "instrumentation": "violin solo / live-electronics / 4-ch audio playback",
   "subtitle": "",
   "cover": "/images/works/the-dictionary-of-imaginary-places.jpg",
   "description": "",
   "links": [
     {
-      "label": "Recording",
-      "url": ""
+      "label": "YouTube",
+      "url": "https://youtu.be/j8XuLgwylgA?si=P_YYv9R_qIHyHG5Z"
+    },
+    {
+      "label": "Score",
+      "url": "https://www.dropbox.com/scl/fi/dcx7imkue961jtn462s5g/Peszat-TheDictionary2020-score-Score.pdf?rlkey=wr2xgiy6lak8wzclo8kje3gsh&st=6oc8ryzh&dl=0"
     }
   ],
   "hidden": false
