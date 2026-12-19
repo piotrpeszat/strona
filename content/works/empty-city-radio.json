@@ -3,14 +3,18 @@
   "year": "2020",
   "date": "2020-12-28",
   "duration": "",
-  "instrumentation": "",
-  "subtitle": "for orchestra, audio playback and video. \"Empty City Radio\" consist of 4 parts, published on the NOSPR profile on Facebook and on the YouTube channel. In collaboration with visual artist Grzegorz Mart.",
+  "instrumentation": "For instruments, audio playback and video. \"Empty City Radio\" consist of 3 parts, published on the NOSPR profile on Facebook and on the YouTube channel. In collaboration with visual artist Grzegorz Mart.",
+  "subtitle": "",
   "cover": "/images/works/empty-city-radio.jpg",
   "description": "",
   "links": [
     {
-      "label": "Documentation",
-      "url": ""
+      "label": "YouTube [#1]",
+      "url": "https://youtu.be/fNKhcEgR35s?si=bAKWtWPhzGtt5HBI"
+    },
+    {
+      "label": "YouTube [#2]",
+      "url": "https://youtu.be/B0z8tiT-pgc?si=iakAyvlFZbQaCbkS"
     }
   ],
   "hidden": false
