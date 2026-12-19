@@ -9,8 +9,16 @@
   "description": "",
   "links": [
     {
-      "label": "Audio Recording",
-      "url": ""
+      "label": "SoundCloud",
+      "url": "https://on.soundcloud.com/8u8dxPi5YJ1avHglfz"
+    },
+    {
+      "label": "Score Flute",
+      "url": "https://www.dropbox.com/scl/fi/j3qe3lhy32p8qcyx0022a/Peszat-I-Shall-Never-Return-2022-flute-PART.pdf?rlkey=hpeb691jk9yg50fq4kdrln3og&st=xdoo9yjn&dl=0"
+    },
+    {
+      "label": "Score Explanation",
+      "url": "https://www.dropbox.com/scl/fi/ovgspom67xcxe3631f8vi/Peszat-I-Shall-Never-Return-2022-explanation.pdf?rlkey=zyk1wsyt4qitsu3yvlu6ewpuz&st=8iet0ttd&dl=0"
     }
   ],
   "hidden": false
