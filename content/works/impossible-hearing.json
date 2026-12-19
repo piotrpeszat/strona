@@ -10,11 +10,15 @@
   "links": [
     {
       "label": "Studio recording",
-      "url": ""
+      "url": "https://youtu.be/9pg7OqaMExA?si=-hNYJYQFJIPVm1o5"
     },
     {
       "label": "Live recording",
-      "url": ""
+      "url": "https://youtu.be/Ks4vtoTaGHs?si=vYSNOrE_zZJALyho"
+    },
+    {
+      "label": "Score",
+      "url": "https://www.dropbox.com/scl/fi/5xw1gej4exkr6p63o318o/Impossible-Hearing-2024-Score.pdf?rlkey=08kl57n4zmh9p16nwt8c85073&st=kby8c353&dl=0"
     }
   ],
   "hidden": false
