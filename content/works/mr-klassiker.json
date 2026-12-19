@@ -7,6 +7,11 @@
   "subtitle": "",
   "cover": "/images/works/mr-klassiker.jpg",
   "description": "",
-  "links": [],
+  "links": [
+    {
+      "label": "Score",
+      "url": "https://www.dropbox.com/scl/fi/d9ywre48ju4k4k3a407ak/Peszat-Mr-Klassiker-2024-Full-Score.pdf?rlkey=va3kw4woc94ws90wepkkifctu&st=hyra841v&dl=0"
+    }
+  ],
   "hidden": false
 }
