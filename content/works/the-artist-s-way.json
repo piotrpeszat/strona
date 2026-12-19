@@ -7,11 +7,6 @@
   "subtitle": "",
   "cover": "/images/works/the-artist-s-way.jpg",
   "description": "<p>with video created by Grzegorz Mart</p>",
-  "links": [
-    {
-      "label": "Documentation",
-      "url": ""
-    }
-  ],
+  "links": [],
   "hidden": false
 }
